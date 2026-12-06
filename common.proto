@@ -1,0 +1,41 @@
+syntax="proto3";
+
+package go.coffeeshop.proto.common;
+
+option go_package = "github.com/thangchung/go-coffeeshop/proto/gen";
+
+enum OrderSource {
+    COUNTER = 0;
+    WEB = 1;
+}
+
+enum Status {
+    PLACED = 0;
+    IN_PROGRESS = 1;
+    FULFILLED = 2;
+}
+
+enum Location {
+    ATLANTA = 0;
+    CHARLOTTE = 1;
+    RALEIGH = 2;
+}
+
+enum ItemType {
+    // Beverages
+    CAPPUCCINO = 0;
+    COFFEE_BLACK = 1;
+    COFFEE_WITH_ROOM = 2;
+    ESPRESSO = 3;
+    ESPRESSO_DOUBLE = 4;
+    LATTE = 5;
+    // Food
+    CAKEPOP = 6;
+    CROISSANT = 7;
+    MUFFIN = 8;
+    CROISSANT_CHOCOLATE = 9;
+}
+
+enum CommandType {
+    PLACE_ORDER = 0;
+}

@@ -1,0 +1,36 @@
+syntax="proto3";
+
+package go.coffeeshop.proto.productapi;
+
+import "common.proto";
+
+option go_package = "github.com/thangchung/go-coffeeshop/proto/gen";
+
+service ProductService {
+  rpc GetItemTypes(GetItemTypesRequest) returns (GetItemTypesResponse);
+  rpc GetItemsByType(GetItemsByTypeRequest) returns (GetItemsByTypeResponse);
+}
+
+message GetItemTypesRequest {}
+message GetItemTypesResponse {
+  repeated ItemTypeDto item_types = 1;
+}
+
+message GetItemsByTypeRequest{
+  string item_types = 1;
+}
+message GetItemsByTypeResponse{
+  repeated ItemDto items = 1;
+}
+
+message ItemDto {
+  double price = 1;
+  int32 type = 2;
+}
+
+message ItemTypeDto {
+  string name = 1;
+  int32 type = 2;
+  double price = 3;
+  string image = 4;
+}
